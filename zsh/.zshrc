@@ -1,5 +1,23 @@
+# Load modular configuration in lexical order.
+ZSH_CONFIG_DIR="${${(%):-%x}:A:h}/.zshrc.d"
+if [[ -d "$ZSH_CONFIG_DIR" ]]; then
+    for config_file in "$ZSH_CONFIG_DIR"/*.zsh(N); do
+        source "$config_file"
+    done
+fi
+
+# Keep private overrides out of the dotfiles repository.
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
 # ssh
 alias ssh-german='ssh true_ssh_container'   
+
+# === OmniRoute Configuration for Claude Code CLI ===
+export ANTHROPIC_BASE_URL=http://$OMARCHY_TAILNET_IP:20128
+export ANTHROPIC_MODEL=auto/best-coding
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
+export CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1
+# === End OmniRoute Configuration ===
 
 # Lazy
 alias ..='z ..'
@@ -77,7 +95,6 @@ alias tms='tmux attach-session -t $1'
 DISABLE_AUTO_TITLE=true
 
 # --- AI & Sync Tools ---
-alias claude='ollama launch claude --model gemma4:31b-cloud'
 alias claw='ollama launch openclaw --model glm-5:cloud'
 alias gsync='python3 $HOME/.gemini/scripts/obsidian_sync.py'
 
