@@ -20,4 +20,3 @@ vim.keymap.set("n", "<leader>U", ":UndotreeToggle<CR>")
 
 --Lazy
 vim.keymap.set("n", "<leader>L", vim.cmd.Lazy)
-
