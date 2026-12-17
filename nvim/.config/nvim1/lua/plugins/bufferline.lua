@@ -1,4 +1,4 @@
 return {
-  "mini-nvim/mini.animate",
+  "akinsho/bufferline.nvim",
   enabled = false,
 }

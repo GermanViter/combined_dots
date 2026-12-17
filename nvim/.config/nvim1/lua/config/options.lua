@@ -1,12 +1,8 @@
-vim.opt.clipboard = "unnamedplus" -- Use the system clipboard for all operations
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-vim.opt.showtabline = 0 -- Disable the tabline
-vim.opt.number = true -- Show line numbers
-vim.opt.relativenumber = true-- Relative line numbers for easy line navigation
+-- Options are automatically loaded before lazy.nvim startup.
+require("config.remote_clipboard").setup()
 
--- Undo tree settings
-vim.opt.undofile = true -- Enable persistent undo
-vim.opt.termguicolors = true -- Enable 24-bit RGB colors
+vim.opt.relativenumber = true
+vim.opt.smoothscroll = false
+vim.g.autoformat = false
+vim.opt.spelllang = { "en", "fr" }
 
