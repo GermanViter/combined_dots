@@ -13,10 +13,10 @@ fi
 alias ssh-german='ssh true_ssh_container'   
 
 # === OmniRoute Configuration for Claude Code CLI ===
-export ANTHROPIC_BASE_URL=http://$OMARCHY_TAILNET_IP:20128
-export ANTHROPIC_MODEL=auto/best-coding
-export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
-export CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1
+unset ANTHROPIC_BASE_URL
+unset ANTHROPIC_MODEL
+unset CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY
+unset CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT
 # === End OmniRoute Configuration ===
 
 # Lazy
@@ -31,8 +31,6 @@ alias preview_sddm='sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/
 alias gsw='git update-index --skip-worktree'
 alias gnsw='git update-index --no-skip-worktree'
 
-# Github
-alias gh='open https://github.com/GermanViter/'
 
 # --- Homebrew Setup ---
 if [[ -f /opt/homebrew/bin/brew ]]; then
